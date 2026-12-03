@@ -15,9 +15,136 @@ This backend provides basic API endpoints for student records and dashboard summ
 
 ## How to Run
 
+### Prerequisites
+
+- Python 3.10 or newer (tested with Python 3.14)
+- `pip`
+
+### Step 1: Open the project folder
+
+```bash
+cd EduriskAnalysis-Backend
+```
+
+### Step 2: Create a virtual environment
+
+```bash
+python3 -m venv .venv
+```
+
+### Step 3: Activate the virtual environment
+
+Linux / macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+Windows (Command Prompt):
+
+```bat
+.venv\Scripts\activate
+```
+
+Windows (PowerShell):
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Step 4: Install the dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 5: Start the development server
+
 ```bash
 uvicorn main:app --reload
 ```
+
+The `--reload` flag restarts the server automatically whenever `main.py` changes.
+It is intended for development only — for a production run, drop `--reload`:
+
+```bash
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+### Step 6: Open the API
+
+- API root: <http://127.0.0.1:8000>
+- Swagger UI documentation: <http://127.0.0.1:8000/docs>
+- ReDoc documentation: <http://127.0.0.1:8000/redoc>
+
+To stop the server, press `Ctrl + C` in the terminal.
+
+### Quick test with curl
+
+```bash
+curl http://127.0.0.1:8000/
+curl http://127.0.0.1:8000/students
+curl http://127.0.0.1:8000/students/S001
+curl "http://127.0.0.1:8000/filter-students?course=Python"
+```
+
+## How to Push Changes to GitHub
+
+The Git repository root is the parent `EduriskAnalysis` folder, which contains both
+`EduriskAnalysis-Backend` and the frontend project. Run the commands below from the
+repository root.
+
+### Step 1: Check what changed
+
+```bash
+git status
+```
+
+### Step 2: Stage your changes
+
+Stage everything:
+
+```bash
+git add .
+```
+
+Or stage only this backend folder:
+
+```bash
+git add EduriskAnalysis-Backend
+```
+
+### Step 3: Commit your changes
+
+```bash
+git commit -m "Describe your changes"
+```
+
+### Step 4: Sync with the remote branch
+
+```bash
+git pull --rebase origin main
+```
+
+### Step 5: Push to GitHub
+
+```bash
+git push origin main
+```
+
+### First-time setup (only once per machine)
+
+If `origin` is not configured yet or the push asks for credentials, set up the
+remote and your identity:
+
+```bash
+git remote add origin https://github.com/Thunny168T/EduriskAnalysis.git
+git config user.name "Your Name"
+git config user.email "you@example.com"
+```
+
+When prompted for a password, use a GitHub **Personal Access Token** instead of
+your account password (GitHub no longer accepts passwords over HTTPS).
 
 ## Local API URL
 
