@@ -77,12 +77,50 @@ def home():
         "version": "Lab 08",
         "status": "success",
         "available_endpoints": [
+            "/health",
+            "/v1/models",
             "/students",
             "/summary",
             "/students/{student_id}",
             "/courses/{course_name}",
             "/filter-students",
             "/docs"
+        ]
+    }
+
+
+# ---------------------------------------------------------------------------
+# GET /health
+# ---------------------------------------------------------------------------
+@app.get("/health")
+def health_check():
+    """Health check endpoint used to confirm the API is up and running."""
+    return {
+        "status": "ok",
+        "service": "EduRisk Analytics API",
+        "version": "1.0.0"
+    }
+
+
+# ---------------------------------------------------------------------------
+# GET /v1/models
+# ---------------------------------------------------------------------------
+@app.get("/v1/models")
+def list_models():
+    """List the models exposed by this API in an OpenAI-compatible shape.
+
+    The risk model itself is not served yet (see the Course Note in the
+    README). This endpoint lets clients discover what the API will offer.
+    """
+    return {
+        "object": "list",
+        "data": [
+            {
+                "id": "edurisk-risk-model",
+                "object": "model",
+                "created": 0,
+                "owned_by": "edurisk-analytics"
+            }
         ]
     }
 

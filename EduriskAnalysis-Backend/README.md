@@ -163,6 +163,8 @@ http://127.0.0.1:8000/docs
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | API home information |
+| GET | `/health` | Health check (confirms the API is running) |
+| GET | `/v1/models` | List available models (OpenAI-compatible shape) |
 | GET | `/students` | Get all students |
 | GET | `/summary` | Get dashboard summary |
 | GET | `/students/{student_id}` | Get one student by ID |
