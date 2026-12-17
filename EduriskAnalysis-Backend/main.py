@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from pydantic import BaseModel, Field
 
 # ---------------------------------------------------------------------------
 # Application setup
@@ -10,6 +11,35 @@ app = FastAPI(
     description="A beginner FastAPI backend for EduRisk Analytics.",
     version="1.0.0"
 )
+
+# Pydantic request schema for POST /risk-check
+class RiskCheckRequest(BaseModel):
+    student_name: str = Field(
+        min_length=1,
+        description="Student full name"
+    )
+    course: str = Field(
+        min_length=1,
+        description="Course name"
+    )
+    score: int = Field(
+        ge=0,
+        le=100,
+        description="Student score from 0 to 100"
+    )
+    attendance: int = Field(
+        ge=0,
+        le=100,
+        description="Attendance percentage from 0 to 100"
+    )
+    study_hours: int = Field(
+        ge=0,
+        description="Weekly study hours"
+    )
+    notes: str | None = Field(
+        default=None,
+        description="Optional note about the student"
+    )
 
 # ---------------------------------------------------------------------------
 # In-memory data store
@@ -84,6 +114,7 @@ def home():
             "/students/{student_id}",
             "/courses/{course_name}",
             "/filter-students",
+            "/risk-check",
             "/docs"
         ]
     }
@@ -242,4 +273,32 @@ def filter_students(
         },
         "count": len(results),
         "students": results
+    }
+
+@app.post("/risk-check")
+def risk_check(data: RiskCheckRequest):
+    if data.score < 60 or data.attendance < 70:
+        risk_level = "High Risk"
+        message = "Student needs urgent academic support."
+        recommendation = "Schedule advising and review attendance."
+    elif data.score < 75 or data.attendance < 80:
+        risk_level = "Medium Risk"
+        message = "Student may need additional monitoring."
+        recommendation = "Encourage study planning and follow-up."
+    else:
+        risk_level = "Low Risk"
+        message = "Student appears on track."
+        recommendation = "Continue regular monitoring."
+
+    return {
+        "status": "success",
+        "student_name": data.student_name,
+        "course": data.course,
+        "score": data.score,
+        "attendance": data.attendance,
+        "study_hours": data.study_hours,
+        "risk_level": risk_level,
+        "message": message,
+        "recommendation": recommendation,
+        "notes": data.notes
     }
